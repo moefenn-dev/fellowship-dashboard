@@ -1,0 +1,21 @@
+# Block every workbook, form and export by default
+*.xls
+*.xlsx
+*.csv
+*.pdf
+
+# Only the fictional workbook may be published
+!data/fellowships.xlsx
+
+# Databases are created by load.py
+*.db
+*.db.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
