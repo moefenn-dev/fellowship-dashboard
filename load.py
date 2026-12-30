@@ -15,6 +15,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 SCHEMA = Path(__file__).with_name("schema.sql")
+VIEWS = Path(__file__).with_name("views.sql")
 
 # Excel sheet -> (SQL table, {Excel column: SQL column})
 TABLES = {
@@ -126,6 +127,7 @@ def load(excel_path, database_path):
                 database.executemany(
                     f"INSERT INTO {table} ({', '.join(columns.values())}) VALUES ({marks})", rows)
                 counts[table] = len(rows)
+            database.executescript(VIEWS.read_text(encoding="utf-8"))
             database.commit()
         temporary.replace(database_path)
     finally:

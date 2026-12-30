@@ -4,7 +4,7 @@
 
 A SQL database built from fellowship nomination forms, to prepare Power BI dashboards such as the candidates' countries of origin.
 
-> **Status: in progress.** The database is ready. The dashboards are not built yet.
+> **Status: in progress.** The database and its queries are ready. The dashboards are not built yet.
 
 ## Background
 
@@ -35,13 +35,30 @@ SQLite is included with Python, so there is no server to install, and the databa
 
 `candidate_id` links the tables. The database refuses a language, degree, stay or post whose candidate does not exist.
 
+## Queries
+
+[`views.sql`](views.sql) holds the queries for the dashboards, saved in the database as views.
+
+| View | Content |
+|---|---|
+| `candidate_profile` | One row per candidate: country of birth, age, highest degree, field, number of languages |
+| `candidates_by_country` | Candidates per country of birth |
+| `candidates_by_degree` | Candidates per highest degree |
+| `candidates_by_field` | Candidates per preferred field of study |
+| `candidates_by_language` | Candidates per language, and how many speak it at the "Excellent" level |
+
+```
+python show.py                          # lists the views
+python show.py candidates_by_country    # shows one of them
+```
+
 ---
 
 ## Version française
 
 Une base de données SQL construite à partir de formulaires de candidature à des bourses, pour préparer des tableaux de bord Power BI, par exemple sur les pays d'origine des candidats.
 
-> **Statut : en cours.** La base de données est prête. Les tableaux de bord ne sont pas encore créés.
+> **Statut : en cours.** La base de données et ses requêtes sont prêtes. Les tableaux de bord ne sont pas encore créés.
 
 ### Contexte
 
@@ -71,3 +88,20 @@ SQLite est inclus avec Python : il n'y a pas de serveur à installer, et la base
 | `issues` | réponse à vérifier à la main |
 
 `candidate_id` relie les tables. La base refuse une langue, un diplôme, un séjour ou un emploi dont le candidat n'existe pas.
+
+### Requêtes
+
+[`views.sql`](views.sql) contient les requêtes des tableaux de bord, enregistrées dans la base sous forme de vues.
+
+| Vue | Contenu |
+|---|---|
+| `candidate_profile` | Une ligne par candidat : pays de naissance, âge, diplôme le plus élevé, domaine, nombre de langues |
+| `candidates_by_country` | Candidats par pays de naissance |
+| `candidates_by_degree` | Candidats par diplôme le plus élevé |
+| `candidates_by_field` | Candidats par domaine d'études souhaité |
+| `candidates_by_language` | Candidats par langue, et combien la parlent au niveau « Excellent » |
+
+```
+python show.py                          # liste les vues
+python show.py candidates_by_country    # affiche l'une d'elles
+```
